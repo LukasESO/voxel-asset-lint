@@ -16,6 +16,34 @@ def test_reports_missing_texture_file() -> None:
     assert "textures/terrain.png" in missing[0].message
 
 
+def test_finds_texture_by_name_under_search_root(tmp_path: Path) -> None:
+    model_dir = tmp_path / "models"
+    texture_dir = tmp_path / "shared" / "textures"
+    model_dir.mkdir()
+    texture_dir.mkdir(parents=True)
+    (texture_dir / "palette.png").touch()
+    result = parse_model(
+        {
+            "elements": [
+                {
+                    "from": [0, 0, 0],
+                    "to": [1, 1, 1],
+                    "faces": {"north": {"texture": 0}},
+                }
+            ],
+            "textures": [{"id": "palette", "path": "palette.png"}],
+        }
+    )
+
+    issues = validate(
+        result,
+        source_path=model_dir / "asset.bbmodel",
+        texture_search_root=tmp_path,
+    )
+
+    assert not any(issue.code == "VAL001" for issue in issues)
+
+
 def test_reports_duplicate_names_and_invalid_uv() -> None:
     result = parse_model(
         {

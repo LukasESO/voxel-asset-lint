@@ -35,6 +35,7 @@ def validate(
     result: InspectionResult,
     *,
     source_path: str | Path | None = None,
+    texture_search_root: str | Path | None = None,
     config: ValidationConfig | None = None,
 ) -> list[ValidationIssue]:
     """Run static validation rules and return findings in deterministic order."""
@@ -44,9 +45,7 @@ def validate(
     for texture in result.textures:
         if texture.path and source_path is not None:
             texture_path = Path(texture.path)
-            if not texture_path.is_absolute():
-                texture_path = Path(source_path).parent / texture_path
-            if not texture_path.is_file():
+            if not _texture_exists(texture_path, source_path, texture_search_root):
                 issues.append(
                     ValidationIssue(
                         "VAL001",
@@ -132,6 +131,27 @@ def validate(
                 )
 
     return issues
+
+
+def _texture_exists(
+    texture_path: Path,
+    source_path: str | Path,
+    search_root: str | Path | None,
+) -> bool:
+    if texture_path.is_absolute():
+        return texture_path.is_file()
+
+    if (Path(source_path).parent / texture_path).is_file():
+        return True
+
+    if search_root is None:
+        return False
+
+    root = Path(search_root)
+    if (root / texture_path).is_file():
+        return True
+
+    return any(candidate.is_file() for candidate in root.rglob(texture_path.name))
 
 
 def _strict_severity(config: ValidationConfig) -> Severity:

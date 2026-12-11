@@ -87,6 +87,7 @@ def _files_to_validate(path: Path) -> list[Path]:
 def _validate_files(
     files: list[Path],
     config: ValidationConfig,
+    texture_search_root: Path,
 ) -> list[tuple[Path, list[ValidationIssue]]]:
     results: list[tuple[Path, list[ValidationIssue]]] = []
     for file_path in files:
@@ -102,7 +103,12 @@ def _validate_files(
                 )
             ]
         else:
-            issues = validate(inspection, source_path=file_path, config=config)
+            issues = validate(
+                inspection,
+                source_path=file_path,
+                texture_search_root=texture_search_root,
+                config=config,
+            )
         results.append((file_path, issues))
     return results
 
@@ -173,7 +179,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         return 2
 
     config = ValidationConfig(strict=args.strict)
-    results = _validate_files(files, config)
+    texture_search_root = args.path.parent
+    results = _validate_files(files, config, texture_search_root)
     if args.json:
         _print_validation_json(results)
     else:

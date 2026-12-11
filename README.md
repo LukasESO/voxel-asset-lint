@@ -35,6 +35,11 @@ voxel-lint validate assets/models/crate.bbmodel
 voxel-lint validate assets/ --strict --json
 ```
 
+For validation, relative texture paths are first resolved beside each model.
+If not found there, the CLI searches recursively by filename under the parent
+of the supplied path. For example, validating `project/models/` searches
+`project/` and its subdirectories for referenced textures.
+
 The CLI exits with status `1` when validation errors are found and `2` for
 input or parsing errors. In strict mode, warnings are promoted to errors.
 Directories are scanned for `.json` and `.bbmodel` files.

@@ -23,6 +23,11 @@ classifiers = [
   "Topic :: Software Development :: Quality Assurance",
 ]
 
+[project.urls]
+Homepage = "https://github.com/LukasESO/voxel-asset-lint"
+Repository = "https://github.com/LukasESO/voxel-asset-lint"
+Issues = "https://github.com/LukasESO/voxel-asset-lint/issues"
+
 [project.scripts]
 voxel-lint = "voxel_asset_lint.cli:main"
 

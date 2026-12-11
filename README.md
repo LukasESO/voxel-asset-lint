@@ -1,7 +1,5 @@
 # voxel-asset-lint
 
-[![PyPI version](https://img.shields.io/pypi/v/voxel-asset-lint)](https://pypi.org/project/voxel-asset-lint/)
-[![Python versions](https://img.shields.io/pypi/pyversions/voxel-asset-lint)](https://pypi.org/project/voxel-asset-lint/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A lightweight Python library and CLI for inspecting and validating voxel models
@@ -13,7 +11,7 @@ opened or decoded.
 ## Installation
 
 ```bash
-pip install voxel-asset-lint
+python -m pip install git+https://github.com/LukasESO/voxel-asset-lint.git
 ```
 
 ## CLI

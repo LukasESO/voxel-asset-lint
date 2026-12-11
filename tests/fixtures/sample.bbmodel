@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "format_version": "4.9",
+    "model_format": "free"
+  },
+  "name": "sample_voxel_asset",
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "body",
+      "uuid": "cube-body",
+      "from": [0, 0, 0],
+      "to": [16, 16, 16],
+      "faces": {
+        "north": {
+          "uv": [0, 0, 16, 16],
+          "texture": 0
+        },
+        "south": {
+          "uv": [0, 0, 16, 16],
+          "texture": 0
+        }
+      }
+    }
+  ],
+  "outliner": [
+    {
+      "name": "Root",
+      "uuid": "group-root",
+      "children": ["cube-body"]
+    }
+  ],
+  "textures": [
+    {
+      "id": "texture-main",
+      "name": "terrain.png",
+      "path": "textures/terrain.png",
+      "width": 16,
+      "height": 16
+    }
+  ],
+  "animations": [
+    {
+      "name": "idle",
+      "length": 1
+    }
+  ]
+}

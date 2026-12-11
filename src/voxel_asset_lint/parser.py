@@ -327,4 +327,4 @@ def _collect_texture_references(
                     references.append(f"#{texture_ref}")
             elif isinstance(texture_ref, str) and texture_ref:
                 references.append(texture_ref)
-    return tuple(references)
+    return tuple(dict.fromkeys(references))
